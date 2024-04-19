@@ -25,7 +25,6 @@ public class TicketMachine {
                 "Order Confirmation",
                 JOptionPane.YES_NO_OPTION
         );
-
         if (confirmation == 0) {
             String currentText = orderedItemsList.getText();
             orderedItemsList.setText(currentText + foodname + "\n");
