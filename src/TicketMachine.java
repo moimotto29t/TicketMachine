@@ -4,11 +4,11 @@ import java.awt.event.ActionListener;
 
 public class TicketMachine {
     private JButton gyudonButton;
-    private JButton oroshiPonzuGyudonButton;
-    private JButton kimuchiGyudonButton;
-    private JButton negitamaGyudonButton;
-    private JButton cheesesGyudonButton;
-    private JButton wasabiYamakakeGyudonButton;
+    private JButton unadonButton;
+    private JButton katsudonButton;
+    private JButton ebitendonButton;
+    private JButton oyakodonButton;
+    private JButton kaisendonButton;
     private JButton checkOutButton;
     private JTextArea orderedItemsList;
     private JPanel root;
@@ -18,63 +18,128 @@ public class TicketMachine {
 
     int sum = 0;
 
-    void order(String foodname, int price){
+    String addMisoSoup(String foodname) {
         int confirmation = JOptionPane.showConfirmDialog(
                 null,
-                "Would you like to order " + foodname + "?",
-                "Order Confirmation",
+                "Would you like to add Miso Soup to " + foodname + "?",
+                "Miso Soup",
                 JOptionPane.YES_NO_OPTION
         );
         if (confirmation == 0) {
             String currentText = orderedItemsList.getText();
-            orderedItemsList.setText(currentText + foodname + "\n");
+            orderedItemsList.setText(currentText + "   + Miso Soup\n");
             String currentPrice = priceArea.getText();
-            priceArea.setText(currentPrice + price + " yen\n");
-            sum += price;
+            priceArea.setText(currentPrice + 150 + " yen\n");
+            sum += 150;
             totalArea.setText(sum + " yen");
-            JOptionPane.showMessageDialog(null, "Thank you for ordering " + foodname + "! It will be served as soon as possible.");
+            foodname += " with Miso Soup";
         }
+        return foodname;
+    }
+
+    void order(String foodname, int price){
+        String[] riceOptions = {"Small", "Regular", "Large"};
+        String selectedRiceSize = (String) JOptionPane.showInputDialog(
+                null,
+                "Please select the rice size:",
+                "Rice Size",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                riceOptions,
+                riceOptions[1]
+        );
+        if (selectedRiceSize != null) {
+            switch (selectedRiceSize) {
+                case "Small":
+                    price -= 100;
+                    break;
+                case "Regular":
+                    break;
+                case "Large":
+                    price += 100;
+                    break;
+            }
+            foodname += "(" + selectedRiceSize + ")";
+            int confirmation = JOptionPane.showConfirmDialog(
+                    null,
+                    "Would you like to order " + foodname + "?",
+                    "Order Confirmation",
+                    JOptionPane.YES_NO_OPTION
+            );
+            if (confirmation == 0) {
+                String currentText = orderedItemsList.getText();
+                orderedItemsList.setText(currentText + foodname + "\n");
+                String currentPrice = priceArea.getText();
+                priceArea.setText(currentPrice + price + " yen\n");
+                sum += price;
+                totalArea.setText(sum + " yen");
+                JOptionPane.showMessageDialog(null, "Thank you for ordering " + addMisoSoup(foodname) + "! It will be served as soon as possible.");
+            }
+        }
+    }
+
+    void clearOrder() {
+        orderedItemsList.setText(null);
+        priceArea.setText(null);
+        sum = 0;
+        totalArea.setText(0 + " yen");
     }
 
     public TicketMachine() {
         gyudonButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                order("Gyudon", 430);
+                order("Gyudon", 500);
             }
         });
-
-
-        kimuchiGyudonButton.addActionListener(new ActionListener() {
+        gyudonButton.setIcon(new ImageIcon(
+                this.getClass().getResource("./png/gyudon.png")
+        ));
+        katsudonButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                order("Kimuchi Gyudon", 620);
+                order("Katsudon", 600);
             }
         });
-        cheesesGyudonButton.addActionListener(new ActionListener() {
+        katsudonButton.setIcon(new ImageIcon(
+                this.getClass().getResource("./png/katsudon.png")
+        ));
+        oyakodonButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                order("Cheeses Gyudon", 610);
+                order("Oyakodon", 450);
             }
         });
-        oroshiPonzuGyudonButton.addActionListener(new ActionListener() {
+        oyakodonButton.setIcon(new ImageIcon(
+                this.getClass().getResource("./png/oyakodon.png")
+        ));
+        unadonButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                order("Oroshi Ponzu Gyudon", 580);
+                order("Unadon", 700);
             }
         });
-        negitamaGyudonButton.addActionListener(new ActionListener() {
+        unadonButton.setIcon(new ImageIcon(
+                this.getClass().getResource("./png/unadon.png")
+        ));
+        ebitendonButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                order("Negitama Gyudon", 630);
+                order("Ebitendon", 650);
             }
         });
-        wasabiYamakakeGyudonButton.addActionListener(new ActionListener() {
+        ebitendonButton.setIcon(new ImageIcon(
+                this.getClass().getResource("./png/ebitendon.png")
+        ));
+        kaisendonButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                order("Wasabi Yamakake Gyudon", 600);
+                order("Kaisendon", 800);
             }
         });
+        kaisendonButton.setIcon(new ImageIcon(
+                this.getClass().getResource("./png/kaisendon.png")
+        ));
         cancelButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -85,17 +150,15 @@ public class TicketMachine {
                         JOptionPane.YES_NO_OPTION
                 );
                 if (confirmation == 0) {
-                    orderedItemsList.setText(null);
-                    priceArea.setText(null);
-                    sum = 0;
-                    totalArea.setText(0 + " yen");
                     JOptionPane.showMessageDialog(null, "Your order was cancelled.");
+                    clearOrder();
                 }
             }
         });
         checkOutButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
+                String currentText = orderedItemsList.getText();
                 int confirmation = JOptionPane.showConfirmDialog(
                         null,
                         "Would you like to checkout?",
@@ -103,11 +166,8 @@ public class TicketMachine {
                         JOptionPane.YES_NO_OPTION
                 );
                 if (confirmation == 0) {
-                    orderedItemsList.setText(null);
-                    priceArea.setText(null);
-                    totalArea.setText(0 + " yen");
                     JOptionPane.showMessageDialog(null, "Thank you. The total price is " + sum + " yen.");
-                    sum = 0;
+                    clearOrder();
                 }
             }
         });
@@ -120,5 +180,4 @@ public class TicketMachine {
         frame.pack();
         frame.setVisible(true);
     }
-
 }
