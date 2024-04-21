@@ -21,7 +21,7 @@ public class TicketMachine {
     String addMisoSoup(String foodname) {
         int confirmation = JOptionPane.showConfirmDialog(
                 null,
-                "Would you like to add Miso Soup to " + foodname + "?",
+                "Would you like to add Miso Soup with " + foodname + "?",
                 "Miso Soup",
                 JOptionPane.YES_NO_OPTION
         );
