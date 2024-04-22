@@ -73,7 +73,7 @@ public class TicketMachine {
                 priceArea.setText(currentPrice + price + " yen\n");
                 sum += price;
                 totalArea.setText(sum + " yen");
-                JOptionPane.showMessageDialog(null, "Thank you for ordering " + addMisoSoup(foodname) + "! It will be served as soon as possible.");
+                JOptionPane.showMessageDialog(null, "Thank you for ordering " + addMisoSoup(foodname) + "!");
             }
         }
     }
